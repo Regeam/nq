@@ -1,0 +1,427 @@
+/*
+ * =======================================================
+ * GLOBAL STYLES & VARIABLES
+ * =======================================================
+ */
+:root {
+    --dark-blue: #1a1e2b;
+    --light-text: #fff;
+    --orange-primary: #f7a01e;
+    --gray-text: #ccc;
+    --dark-gray: #333;
+    --bg-fade: #10141f; /* A slightly darker blue for subtle backgrounds */
+}
+
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: var(--dark-blue);
+    color: var(--light-text);
+    line-height: 1.5;
+}
+
+a {
+    color: var(--light-text);
+    text-decoration: none;
+    /* PRO EFFECT: Smooth link transitions */
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--orange-primary);
+}
+
+/* Max-width container to center content on large screens */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px; 
+}
+
+
+/*
+ * =======================================================
+ * HEADER / NAVIGATION
+ * =======================================================
+ */
+.header {
+    /* ... existing header styles ... */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: var(--dark-blue);
+    border-bottom: 1px solid var(--dark-gray);
+    position: relative; 
+    z-index: 10;
+}
+
+.header .logo {
+    /* Logo should not shrink or grow */
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.header .logo img {
+    height: 35px; 
+    width: 35px;
+    margin-right: 10px;
+    /* PRO EFFECT: Subtly animated logo background */
+    background-color: var(--orange-primary); 
+    border-radius: 50%;
+    animation: spin-color 10s infinite linear; /* Apply spin animation */
+}
+
+/* Keyframes for a subtle color-shift and spin effect on the logo placeholder */
+@keyframes spin-color {
+    0% { transform: rotate(0deg); background-color: var(--orange-primary); }
+    50% { background-color: #f7c51e; }
+    100% { transform: rotate(360deg); background-color: var(--orange-primary); }
+}
+
+.header .logo span {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* FIX: This section is now the primary element to manage alignment */
+.header .nav-links {
+    /* Allow navigation to take up space and push the cart/search to the right */
+    flex-grow: 1; 
+    /* Center the navigation links within the available space */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 30px; /* Add some horizontal padding to separate from logo/icons */
+}
+
+.header .nav-links a {
+    margin: 0 15px;
+    font-size: 0.9em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    /* PRO EFFECT: Smooth hover background */
+    padding: 5px 10px;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    white-space: nowrap; /* Prevent links from wrapping */
+}
+
+.header .nav-links a:hover {
+    background-color: var(--bg-fade); /* Subtle background highlight on hover */
+    color: var(--orange-primary);
+}
+
+.header .search-cart {
+    /* Ensure this group doesn't shrink and remains on the far right */
+    flex-shrink: 0;
+    display: flex;
+    align-items: center; /* Vertically center search box and icons */
+}
+
+.header .search-cart .search-box {
+    display: flex;
+    align-items: center;
+    background-color: var(--dark-gray);
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin-right: 15px;
+    transition: all 0.3s ease; /* Smooth hover transition */
+}
+
+.header .search-cart .search-box:hover {
+    background-color: var(--bg-fade); /* Darker background on hover */
+}
+
+.header .search-cart .search-box input {
+    background: none;
+    border: none;
+    color: var(--light-text);
+    outline: none;
+    width: 150px;
+    font-size: 0.9em;
+    padding: 0; /* Remove internal input padding */
+}
+
+/* Hide the duplicate search icon that only shows up on mobile */
+.header .search-cart .icons .fa-search {
+    display: none;
+}
+
+.header .search-cart .icons i {
+    color: var(--light-text);
+    font-size: 1.2em;
+    margin-left: 20px;
+    cursor: pointer;
+    transition: color 0.3s ease; /* Smooth color change */
+}
+
+.header .search-cart .icons i:hover {
+    color: var(--orange-primary);
+}
+
+/*
+ * =======================================================
+ * HERO SECTION 
+ * =======================================================
+ */
+.hero-section {
+    /* ... existing hero styles ... */
+    background-image: url('hero-bg.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    text-align: center;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    position: relative;
+    /* PRO EFFECT: Subtle parallax/scroll effect (requires page content to scroll) */
+    background-attachment: fixed; 
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.65); 
+    z-index: 1;
+}
+
+.hero-content {
+    z-index: 2;
+    max-width: 900px;
+}
+
+.hero-content h1 {
+    font-size: 2em;
+    margin-bottom: 0;
+    color: var(--light-text);
+    font-weight: 400; 
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero-content h2 {
+    font-size: 5em;
+    color: var(--light-text);
+    margin-top: 5px;
+    margin-bottom: 30px;
+    line-height: 1;
+    font-weight: 900; 
+    text-transform: uppercase;
+}
+
+.hero-content p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    color: var(--gray-text);
+}
+
+.hero-content .shop-now-button {
+    background-color: var(--orange-primary);
+    color: var(--dark-blue);
+    padding: 18px 45px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.1em;
+    letter-spacing: 1px;
+    /* PRO EFFECT: Smooth movement and shadow transition */
+    transition: all 0.3s ease; 
+    box-shadow: 0 4px 15px rgba(247, 160, 30, 0.4);
+}
+
+.hero-content .shop-now-button:hover {
+    background-color: #e08f0a;
+    /* PRO EFFECT: Button subtly grows on hover */
+    transform: scale(1.05); 
+    box-shadow: 0 6px 20px rgba(247, 160, 30, 0.6);
+}
+
+/*
+ * =======================================================
+ * CATEGORY GRID SECTION (Matching the provided image)
+ * =======================================================
+ */
+
+.category-section {
+    padding: 60px 20px;
+    background-color: var(--dark-blue); /* Use dark-blue to match the image background */
+    min-height: auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5em;
+    color: var(--orange-primary);
+    margin-bottom: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.category-grid {
+    display: grid;
+    /* Creates 4 columns on desktop, then wraps down to smaller columns automatically */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px; 
+}
+
+/* --- Category Card Styling --- */
+.category-card {
+    background-color: var(--dark-blue);
+    border: 1px solid var(--dark-gray);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); 
+    overflow: hidden;
+    text-align: center;
+    padding: 15px 15px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end; /* Push content to bottom */
+    position: relative;
+    height: 250px; /* Fixed height for consistent grid boxes */
+    transition: all 0.3s ease;
+}
+
+.category-card:hover {
+    transform: scale(1.02); 
+    border-color: var(--orange-primary);
+    box-shadow: 0 0 20px rgba(247, 160, 30, 0.4); 
+}
+
+.category-img {
+    /* Image is positioned behind the text, taking up most of the card */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cover the card area */
+    opacity: 0.3; /* Make the image dark/faded */
+    transition: opacity 0.3s ease;
+}
+
+.category-card:hover .category-img {
+    opacity: 0.5;
+}
+
+.category-name {
+    z-index: 2; /* Keep text on top of the image */
+    font-size: 1.1em;
+    font-weight: 700;
+    color: var(--light-text);
+    margin: 0;
+    text-transform: uppercase;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.9); 
+}
+
+/*
+ * =======================================================
+ * RESPONSIVENESS
+ * =======================================================
+ */
+@media (max-width: 1024px) {
+    .header {
+        padding: 15px 30px;
+    }
+    
+    /* On smaller screens, allow navigation to wrap if necessary */
+    .header .nav-links {
+        flex-grow: 0;
+        padding: 0 10px;
+    }
+
+    .header .nav-links a {
+        margin: 0 10px;
+    }
+    
+    /* Hide the search box and show the search icon on tablet */
+    .header .search-cart .search-box {
+        display: none;
+    }
+    
+    /* The search icon that replaces the search box */
+    .header .search-cart .icons .fa-search {
+        display: inline-block;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        /* Align items to center when wrapping on mobile */
+        justify-content: center; 
+        flex-wrap: wrap;
+        padding: 15px 20px;
+    }
+    
+    .header .logo {
+        /* Logo on its own line */
+        flex-basis: 100%;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+    .header .nav-links {
+        /* Navigation links on their own line */
+        order: 3;
+        flex-basis: 100%;
+        justify-content: center; /* Center navigation items */
+        margin-top: 15px;
+        padding: 0;
+    }
+    
+    .header .search-cart {
+        /* Search/Cart on its own line, but grouped together */
+        order: 2;
+    }
+
+    .hero-content h1 {
+        font-size: 1.5em;
+    }
+    .hero-content h2 {
+        font-size: 3em;
+    }
+    
+    /* CATEGORY GRID RESPONSIVENESS */
+    .category-grid {
+        /* Switches to a 2-column layout on standard tablets */
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+     .header .logo span {
+        font-size: 1em;
+    }
+    .header .nav-links a {
+        /* Stack navigation links vertically for very small screens */
+        display: block;
+        margin: 5px 0;
+    }
+     .hero-content h2 {
+        font-size: 2.5em;
+    }
+    .hero-content .shop-now-button {
+        padding: 12px 30px;
+    }
+    
+    /* CATEGORY GRID RESPONSIVENESS */
+    .category-grid {
+        /* Switches to a single column on mobile */
+        grid-template-columns: 1fr;
+    }
+    .category-card {
+        height: 180px;
+    }
+}
